@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨境物流跟踪工作台 · shipment-tracking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">LOG</div>
+        <div class="brand-text">
+            <h1>跨境物流跟踪工作台</h1>
+            <p>多承运商状态归一化 · 检查点恢复 · 停滞 48h 自动转异常</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="pillEngine">引擎就绪</span>
+        <span class="pill" id="pillRuns">检查点 0 条</span>
+        <button class="btn ghost small" id="btnStale">模拟停滞扫描</button>
+        <button class="btn ghost small" id="btnReset">重置演示</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="panel carrier-panel">
+        <div class="panel-head">
+            <h2>承运商对比</h2>
+            <span class="hint">时效系数 &lt; 1 更快，&gt; 1 更慢；异常数含路由回退与停滞</span>
+        </div>
+        <div class="carrier-grid" id="carriers"></div>
+    </section>
+
+    <section class="layout">
+        <aside class="panel">
+            <div class="panel-head">
+                <h2>运单列表</h2>
+                <span class="hint" id="listCount"></span>
+            </div>
+            <div class="create-box">
+                <select id="carrierSel">
+                    <option value="SF">顺丰国际</option>
+                    <option value="DHL">DHL Express</option>
+                    <option value="UPS">UPS</option>
+                    <option value="YTO">圆通国际</option>
+                </select>
+                <input id="trackingInput" placeholder="运单号（留空自动生成）" autocomplete="off">
+                <button class="btn blue small" id="btnCreate">建单</button>
+            </div>
+            <div class="inquiry-list" id="list"></div>
+        </aside>
+
+        <section class="panel detail-panel" id="detail"></section>
+    </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
