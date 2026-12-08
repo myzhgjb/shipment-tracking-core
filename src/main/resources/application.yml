@@ -1,0 +1,25 @@
+server:
+  port: 8154
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: shipment-tracking
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+# 运行态数据全部落在项目目录下的 data/，便于演示崩溃恢复
+agent:
+  data-dir: ./data
+  # 审批超时升级阈值（分钟）
+  approval-escalate-minutes: 15
+
+logging:
+  level:
+    root: INFO
+    com.myzhgjb.shipment: INFO
